@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+.env
+.ipynb_checkpoints/
+*.egg-info/
+dist/
+build/
+
+# Raw and generated tables stay off git. Keep the directory markers.
+data/raw/*
+data/interim/*
+data/processed/*
+data/synthetic/*
+!data/**/.gitkeep
+reports/figures/*
+reports/data_quality/*
+!reports/**/.gitkeep
