@@ -1,0 +1,80 @@
+dataset:
+  name: home-credit-default-risk
+  source_url: https://www.kaggle.com/competitions/home-credit-default-risk/data
+  train_file: application_train.csv
+  test_file: application_test.csv
+  id_column: SK_ID_CURR
+  target_column: TARGET
+paths:
+  raw_dir: data/raw
+  interim_dir: data/interim
+  processed_dir: data/processed
+  synthetic_dir: data/synthetic
+  figures_dir: reports/figures
+  quality_dir: reports/data_quality
+split:
+  train: 0.70
+  validation: 0.15
+  test: 0.15
+  seed: 42
+synthetic:
+  n_applicants: 1000
+  seed: 42
+sentinels:
+  days_employed: 365243
+  gender_unknown: XNA
+required_columns:
+  labeled:
+    - SK_ID_CURR
+    - TARGET
+    - NAME_CONTRACT_TYPE
+    - CODE_GENDER
+    - AMT_INCOME_TOTAL
+    - AMT_CREDIT
+    - AMT_ANNUITY
+    - AMT_GOODS_PRICE
+    - NAME_INCOME_TYPE
+    - NAME_EDUCATION_TYPE
+    - NAME_FAMILY_STATUS
+    - NAME_HOUSING_TYPE
+    - DAYS_BIRTH
+    - DAYS_EMPLOYED
+    - OCCUPATION_TYPE
+    - CNT_FAM_MEMBERS
+    - ORGANIZATION_TYPE
+    - EXT_SOURCE_1
+    - EXT_SOURCE_2
+    - EXT_SOURCE_3
+  unlabeled:
+    - SK_ID_CURR
+    - NAME_CONTRACT_TYPE
+    - CODE_GENDER
+    - AMT_INCOME_TOTAL
+    - AMT_CREDIT
+    - AMT_ANNUITY
+    - AMT_GOODS_PRICE
+    - NAME_INCOME_TYPE
+    - NAME_EDUCATION_TYPE
+    - NAME_FAMILY_STATUS
+    - NAME_HOUSING_TYPE
+    - DAYS_BIRTH
+    - DAYS_EMPLOYED
+    - OCCUPATION_TYPE
+    - CNT_FAM_MEMBERS
+    - ORGANIZATION_TYPE
+    - EXT_SOURCE_1
+    - EXT_SOURCE_2
+    - EXT_SOURCE_3
+features:
+  protected_columns:
+    - CODE_GENDER
+    - NAME_FAMILY_STATUS
+    - NAME_EDUCATION_TYPE
+    - OCCUPATION_TYPE
+    - ORGANIZATION_TYPE
+  excluded_from_predictors:
+    - SK_ID_CURR
+    - TARGET
+    - EXT_SOURCE_1
+    - EXT_SOURCE_2
+    - EXT_SOURCE_3
